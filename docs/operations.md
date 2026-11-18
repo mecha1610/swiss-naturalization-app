@@ -24,3 +24,5 @@ A browser-local JSON copy is not a tested recovery plan. Do not add credentials,
 5. Record unresolved content questions and review dates before a separately approved release.
 
 Current affairs require recurring review; the original brief's dates are not evidence of current legal validity. The practice threshold is not an official pass mark. Do not market a result as eligibility advice or guaranteed examination readiness.
+
+When changing question counts, reconcile `THEMES[].total` with the JSON counts because theme statistics use that static denominator.

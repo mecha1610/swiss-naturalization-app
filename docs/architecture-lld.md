@@ -36,3 +36,5 @@ Inspection found 141 unique question IDs across nine themes, with options matchi
 ## Metric interpretation
 
 Home “Correctes” counts questions with at least one historical correct answer, not current mastery. Interview mastery counts all truthy stored entries, including stale IDs; changes to the content can leave orphaned progress and overstate the displayed count. Interview answers are static first-person examples, not verified facts about a user.
+
+The overall success rate uses all attempts. Some global counters retain orphaned stored IDs. `THEMES[].total` is a static denominator, separate from the question JSON, and must stay synchronized with dataset changes.
