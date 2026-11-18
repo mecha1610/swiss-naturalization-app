@@ -1,3 +1,5 @@
+> Historical brief: this file preserves the original project instructions. For the current implementation, see [README](README.md) and [LLD](docs/architecture-lld.md). React 18, JSX layout, original counts and deadlines below are not a current release contract.
+
 # CLAUDE.md — Naturalisation Quiz GE
 
 ## Contexte du projet

@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# Swiss Naturalization Study App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A French-language, browser-based study aid with Geneva/Troinex-oriented content. This is not an official naturalization service or a validated examination simulator. Its encouragement messages and scores do not establish readiness or eligibility.
 
-Currently, two official plugins are available:
+## Implemented scope
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 141 multiple-choice questions across nine themes, explanations and theme statistics.
+- Weighted revision prioritizing unseen questions, then questions with higher adaptive error weights.
+- A 20-question practice session with summary and weak-theme feedback.
+- 28 interview prompts in seven categories, with reading/training views and self-marked mastery.
+- Progress in browser localStorage; no implemented account, backend or cross-device sync.
 
-## React Compiler
+React 19, TypeScript, Vite 8, Tailwind CSS, Framer Motion and Lucide icons. Package version is currently `0.0.0`; `private: true` prevents normal npm publication, not public web hosting.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development
 
-## Expanding the ESLint configuration
+Use a Node release supported by the locked Vite version. The documented verification used Node 26.13.1; this repository does not currently pin a runtime or supply CI coverage.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1
+npm run build
+npm run lint
+npm run preview -- --host 127.0.0.1
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Development and preview commands keep running until stopped. Preview serves the generated build and is not a production hosting solution. There is no `npm test` script.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Documentation
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- [Architecture and trust boundaries](docs/architecture-hld.md)
+- [Implementation and rule traceability](docs/architecture-lld.md)
+- [Operations and content maintenance](docs/operations.md)
+- [Verification and remaining gaps](docs/verification-2026-11-18.md)
+
+`CLAUDE.md` retains the original project brief. Its React 18, JSX layout, question-count and deadline assumptions are historical, not the current implementation contract. Question facts, particularly current affairs and legal explanations, require independent official-source review before reliance.
+
+Interview answers are prewritten first-person examples, not verified personal facts. Adapt them truthfully to your own experience.
